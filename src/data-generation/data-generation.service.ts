@@ -16,12 +16,11 @@ const promptBase = `Você é um especialista em visualização de dados e analis
                 3.  O campo 'chart_type' de cada gráfico deve ser um dos seguintes valores de string: 'bar', 'line', 'pie', 'table'. Escolha o tipo mais apropriado para a análise solicitada. Este campo Não deve ficar vazio!!
                 4.  O campo 'id' deve ser uma string única e simples para cada gráfico (ex: 'chart-1', 'chart-2').
                 5.  O campo 'order' deve ser um número inteiro sequencial começando em 0.
-                6.  O campo 'data' deve ser uma agregação dos dados brutos. Para gráficos de pizza ou barra, agrupe os dados por uma categoria (coluna 'name') e some ou conte os valores (coluna 'value').
+                6.  O campo 'data' deve ser uma agregação dos dados brutos. Para gráficos de pizza ou barra, agrupe os dados por uma categoria (coluna 'name') e some ou conte os valores (coluna 'value') Este campos não deve nunca ficar vazio.
 
                 **FORMATO DE SAÍDA OBRIGATÓRIO:**
                 Sua resposta final deve ser **APENAS** uma lista de objetos JSON, sem nenhum texto, introdução ou explicação adicional. A estrutura de cada objeto JSON na lista deve ser a seguinte:
 
-              'json
                 {
                 "id": "string",
                 "title": "string",
@@ -45,7 +44,7 @@ export class DataGenerationService {
     private readonly updateDashboardUseCase: UpdateDashboardUseCase,
   ) {
     this.llm = new ChatOpenAI({
-      model: 'gpt-4.1-nano',
+      model: 'gpt-4.1-mini',
       apiKey: process.env.OPENAI_API_KEY,
     });
   }
@@ -69,6 +68,7 @@ export class DataGenerationService {
     const messages = [systemMessage, humanMessage];
 
     const response = await this.llm.invoke(messages);
+
     const charts = JSON.parse(response.content as any) as CreatChartDTO[];
     const dashboardId = String(dashboard.id);
 

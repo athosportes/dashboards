@@ -5,6 +5,7 @@ import { PrismaModule } from '../prisma/prisma.module';
 import { ChartModule } from '../chart/chart.module';
 import { FindDashboardByIdUseCase } from './app/use-cases/find-dashboard-by-id.use-case';
 import { UpdateDashboardUseCase } from './app/use-cases/update-dashboard.use-case';
+import { FindAllDashboardsUseCase } from './app/use-cases/find-all-dashboards.use-case';
 
 @Module({
   controllers: [DashboardController],
@@ -14,6 +15,7 @@ import { UpdateDashboardUseCase } from './app/use-cases/update-dashboard.use-cas
     CreateDashboardUseCase,
     FindDashboardByIdUseCase,
     UpdateDashboardUseCase,
+    FindAllDashboardsUseCase,
   ],
 })
 export class DashboardModule {}

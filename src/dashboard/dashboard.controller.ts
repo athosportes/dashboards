@@ -8,6 +8,7 @@ import {
   Param,
   Patch,
   Post,
+  Query,
   UploadedFile,
   UseInterceptors,
 } from '@nestjs/common';
@@ -24,6 +25,7 @@ import {
   updateDashboardSchema,
 } from './app/dto/update-dashboard.dto.ts';
 import { UpdateDashboardUseCase } from './app/use-cases/update-dashboard.use-case';
+import { FindAllDashboardsUseCase } from './app/use-cases/find-all-dashboards.use-case';
 
 @Controller('dashboard')
 export class DashboardController {
@@ -31,6 +33,7 @@ export class DashboardController {
     private readonly createDashboardUseCase: CreateDashboardUseCase,
     private readonly findDashboardByIdUseCase: FindDashboardByIdUseCase,
     private readonly updateDashboardUseCase: UpdateDashboardUseCase,
+    private readonly findAllDashboardsUseCase: FindAllDashboardsUseCase,
   ) {}
 
   @Post('/')
@@ -49,6 +52,11 @@ export class DashboardController {
   @Get('/:id')
   async findById(@Param('id') id: string) {
     return await this.findDashboardByIdUseCase.execute(id);
+  }
+
+  @Get()
+  async findAll(@Query() params: Record<string, unknown>) {
+    return await this.findAllDashboardsUseCase.execute(params);
   }
 
   @Patch('/:id')
